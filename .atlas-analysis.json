@@ -1,0 +1,118 @@
+{
+  "projectType": "saas",
+  "projectName": "Fantasy Basketball Analytics",
+  "projectDescription": "A comprehensive analytics platform for Yahoo Fantasy Basketball head-to-head category leagues with trade analysis, performance tracking, and statistical insights.",
+  "theme": "palm",
+  "primaryColor": "#EE6730",
+  "lightColor": "#F89C74",
+  "darkColor": "#C44F1F",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "setup"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/category-strengths",
+              "features/team-comparison",
+              "features/trends",
+              "features/player-contributions"
+            ]
+          },
+          {
+            "group": "Advanced Features",
+            "pages": [
+              "features/trade-analyzer",
+              "features/draft-keepers",
+              "features/ironman-rankings"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/authentication",
+              "guides/league-selection",
+              "guides/dashboard-navigation",
+              "guides/interpreting-analytics"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "api/overview",
+              "api/authentication"
+            ]
+          },
+          {
+            "group": "Yahoo Endpoints",
+            "pages": [
+              "api/scoreboard",
+              "api/season-avg",
+              "api/league-settings",
+              "api/player-stats",
+              "api/team-logo",
+              "api/draft-keepers",
+              "api/bulk-matchups"
+            ]
+          },
+          {
+            "group": "NBA Endpoints",
+            "pages": [
+              "api/nba-players",
+              "api/nba-player-stats"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Deployment",
+        "groups": [
+          {
+            "group": "Deployment",
+            "pages": [
+              "deployment/local-development",
+              "deployment/heroku",
+              "deployment/environment-variables"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Category Strengths Analysis - Compare team performance across all fantasy categories",
+    "Team Comparisons - Season totals and weekly averages with ranking insights",
+    "Statistical Trends - Week-by-week performance visualization with Chart.js",
+    "Player Contributions - Individual player impact analysis on team statistics",
+    "Advanced Trade Analyzer - Smart trade evaluation with NBA player integration",
+    "Draft Keepers Management - Track and analyze keeper players across seasons",
+    "Yahoo Fantasy API Integration - Real-time league data synchronization",
+    "NBA Stats Integration - Live player statistics from nba_api"
+  ],
+  "publicApiSurface": [
+    "/api/scoreboard - Weekly matchup data",
+    "/api/season_avg - Season-long team statistics",
+    "/api/league_settings - League configuration and categories",
+    "/api/player_stats_week/<week> - Weekly player statistics",
+    "/api/player_stats_season - Season player statistics",
+    "/api/team_logo - Team logo URL",
+    "/api/draft/keepers - Keeper players data",
+    "/api/bulk_matchups - Bulk matchup data for week ranges",
+    "/api/nba_players - Current NBA player roster",
+    "/api/nba_player_stats/<player_id> - Individual NBA player statistics"
+  ]
+}
