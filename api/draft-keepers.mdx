@@ -1,0 +1,348 @@
+---
+title: 'Draft Keepers'
+description: 'Retrieve keeper player information for current and previous seasons'
+---
+
+## Overview
+
+The draft keepers endpoint provides comprehensive keeper player data for your Yahoo Fantasy Basketball league. It fetches keeper designations for the current season and, when available, automatically retrieves keeper data from the previous season for comparison.
+
+## Authentication
+
+Requires an active user session with a selected league.
+
+## Request
+
+This endpoint does not accept any query parameters. It automatically uses the league selected in the user's session and attempts to fetch previous season data when available.
+
+## Response
+
+The endpoint returns a structured JSON object containing keeper information organized by team.
+
+<ResponseField name="teams" type="array">
+  Array of all teams in the league with metadata
+  
+  <Expandable title="items">
+    <ResponseField name="team_key" type="string">
+      Unique identifier for the team (e.g., "423.l.12345.t.1")
+    </ResponseField>
+    <ResponseField name="team_name" type="string">
+      Display name of the team
+    </ResponseField>
+    <ResponseField name="team_id" type="string">
+      Numeric team ID extracted from team_key
+    </ResponseField>
+    <ResponseField name="manager_name" type="string">
+      Display name of the team's manager
+    </ResponseField>
+    <ResponseField name="manager_guid" type="string">
+      Unique identifier for the manager
+    </ResponseField>
+    <ResponseField name="is_current_login" type="boolean">
+      Whether this team belongs to the authenticated user
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="keepers_by_team" type="object">
+  Object mapping team keys to arrays of keeper players
+  
+  <Expandable title="properties">
+    <ResponseField name="[team_key]" type="array">
+      Array of keeper players for a specific team
+      
+      <Expandable title="items">
+        <ResponseField name="player_key" type="string">
+          Unique Yahoo player identifier
+        </ResponseField>
+        <ResponseField name="player_id" type="string">
+          Numeric player ID
+        </ResponseField>
+        <ResponseField name="name_full" type="string">
+          Player's full name
+        </ResponseField>
+        <ResponseField name="display_position" type="string">
+          Player's position (e.g., "PG", "SG", "C")
+        </ResponseField>
+        <ResponseField name="owner_team_key" type="string">
+          Team key of the team that owns this keeper
+        </ResponseField>
+        <ResponseField name="badge" type="string">
+          Always "Keeper" for keeper players
+        </ResponseField>
+        <ResponseField name="nba_id" type="integer" nullable>
+          NBA API player ID (if found in NBA player database)
+        </ResponseField>
+        <ResponseField name="is_keeper" type="boolean">
+          Always `true` for keeper players
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="orphans" type="array">
+  Array of keeper players without an associated team (rare edge case)
+</ResponseField>
+
+<ResponseField name="metadata" type="object">
+  Comprehensive metadata about the league and keeper data
+  
+  <Expandable title="properties">
+    <ResponseField name="league_key" type="string">
+      Current league identifier
+    </ResponseField>
+    <ResponseField name="league_name" type="string">
+      Name of the current league
+    </ResponseField>
+    <ResponseField name="season" type="string">
+      Current season year
+    </ResponseField>
+    <ResponseField name="scoring_type" type="string">
+      Type of scoring (e.g., "head" for head-to-head)
+    </ResponseField>
+    <ResponseField name="generated_at" type="string">
+      ISO 8601 timestamp of when this data was generated
+    </ResponseField>
+    <ResponseField name="previous_league_key" type="string" nullable>
+      League key for the previous season (if available)
+    </ResponseField>
+    <ResponseField name="previous_season" type="string" nullable>
+      Previous season year (if available)
+    </ResponseField>
+    <ResponseField name="current_keeper_count" type="integer">
+      Total number of keepers in current season
+    </ResponseField>
+    <ResponseField name="previous_keeper_count" type="integer">
+      Total number of keepers in previous season
+    </ResponseField>
+    <ResponseField name="user_team_keys" type="array">
+      Array of team keys owned by the authenticated user
+    </ResponseField>
+    <ResponseField name="user_team_ids" type="array">
+      Array of team IDs owned by the authenticated user
+    </ResponseField>
+    <ResponseField name="user_team_names" type="array">
+      Array of team names owned by the authenticated user
+    </ResponseField>
+    <ResponseField name="user_manager_guids" type="array">
+      Array of manager GUIDs for the authenticated user
+    </ResponseField>
+    <ResponseField name="available_seasons" type="array">
+      Array of season years with available data
+    </ResponseField>
+    <ResponseField name="fallback_to_previous" type="boolean">
+      Whether the UI should display previous season data (true when current season has no keepers but previous does)
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="previous_season" type="object" nullable>
+  Previous season keeper data (only included if previous season exists)
+  
+  <Expandable title="properties">
+    <ResponseField name="league_key" type="string">
+      Previous league identifier
+    </ResponseField>
+    <ResponseField name="season" type="string">
+      Previous season year
+    </ResponseField>
+    <ResponseField name="teams" type="array">
+      Team metadata for previous season (same structure as current teams)
+    </ResponseField>
+    <ResponseField name="keepers_by_team" type="object">
+      Keeper players organized by team for previous season
+    </ResponseField>
+    <ResponseField name="orphans" type="array">
+      Orphaned keeper players from previous season
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+## Example Success Response
+
+```json
+{
+  "teams": [
+    {
+      "team_key": "423.l.12345.t.1",
+      "team_name": "Thunder Squad",
+      "team_id": "1",
+      "manager_name": "John Doe",
+      "manager_guid": "ABC123XYZ",
+      "is_current_login": true
+    }
+  ],
+  "keepers_by_team": {
+    "423.l.12345.t.1": [
+      {
+        "player_key": "423.p.5479",
+        "player_id": "5479",
+        "name_full": "Nikola Jokic",
+        "display_position": "C",
+        "owner_team_key": "423.l.12345.t.1",
+        "badge": "Keeper",
+        "nba_id": 203999,
+        "is_keeper": true
+      }
+    ]
+  },
+  "orphans": [],
+  "metadata": {
+    "league_key": "423.l.12345",
+    "league_name": "Fantasy Hoops League",
+    "season": "2024",
+    "scoring_type": "head",
+    "generated_at": "2024-03-15T10:30:00Z",
+    "previous_league_key": "418.l.12345",
+    "previous_season": "2023",
+    "current_keeper_count": 12,
+    "previous_keeper_count": 10,
+    "user_team_keys": ["423.l.12345.t.1"],
+    "user_team_ids": ["1"],
+    "user_team_names": ["Thunder Squad"],
+    "user_manager_guids": ["ABC123XYZ"],
+    "available_seasons": ["2024", "2023"],
+    "fallback_to_previous": false
+  },
+  "previous_season": {
+    "league_key": "418.l.12345",
+    "season": "2023",
+    "teams": [...],
+    "keepers_by_team": {...},
+    "orphans": []
+  }
+}
+```
+
+## Error Responses
+
+<ResponseField name="error" type="string">
+  Error message describing what went wrong
+</ResponseField>
+
+### Possible Errors
+
+- **401 Unauthorized** - User not authenticated
+  ```json
+  {"error": "authentication required"}
+  ```
+
+- **400 Bad Request** - No league selected
+  ```json
+  {"error": "no league chosen"}
+  ```
+
+- **502 Bad Gateway** or other status - Yahoo API error
+  ```json
+  {"error": "Failed to fetch keeper data from Yahoo."}
+  ```
+
+- **500 Internal Server Error** - Unexpected error
+  ```json
+  {"error": "Error details"}
+  ```
+
+## Example Request
+
+<CodeGroup>
+```bash cURL
+curl -X GET "https://your-domain.com/api/draft/keepers" \
+  -H "Cookie: session=your-session-cookie"
+```
+
+```javascript JavaScript
+fetch('/api/draft/keepers')
+  .then(response => response.json())
+  .then(data => {
+    console.log('Current season keepers:', data.keepers_by_team);
+    console.log('Total keepers:', data.metadata.current_keeper_count);
+    if (data.previous_season) {
+      console.log('Previous season available');
+    }
+  });
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    'https://your-domain.com/api/draft/keepers',
+    cookies={'session': 'your-session-cookie'}
+)
+data = response.json()
+
+# Access keeper data
+keepers = data['keepers_by_team']
+metadata = data['metadata']
+previous = data.get('previous_season')
+```
+</CodeGroup>
+
+## Implementation Details
+
+This endpoint is implemented in `main.py:502-695` and performs a sophisticated multi-step process:
+
+### Data Fetching
+
+1. Fetches current season keeper players: `fantasy/v2/league/{league_key}/players;status=K;out=ownership`
+2. Fetches current season team data: `fantasy/v2/league/{league_key}/teams`
+3. Optionally fetches league settings for additional context
+4. Attempts to identify and fetch previous season data automatically
+
+### Previous Season Discovery
+
+The endpoint intelligently discovers previous season league keys through:
+- Checking `renewed` field in league payload
+- Checking `renew` field as fallback
+- Normalizing league key formats (handles both `game.l.league` and `game_league` formats)
+
+### NBA Player ID Enrichment
+
+For each keeper player, the endpoint:
+- Calls `_lookup_nba_player_id()` to match Yahoo player names to NBA API player IDs
+- Uses sophisticated name normalization to handle name variations
+- Caches lookups for performance
+- Returns `null` if no match is found
+
+### User Team Identification
+
+The endpoint identifies the current user's teams using multiple signals:
+- Session team name matching (case-insensitive)
+- Manager GUID matching across seasons
+- Team ID matching across seasons
+- `is_current_login` flag from Yahoo API
+
+This multi-method approach ensures accurate user team identification even when:
+- Team names change between seasons
+- Multiple teams are owned by the same user
+- Manager accounts are shared
+
+### Data Organization
+
+Keepers are organized by team key for efficient lookup:
+- Players sorted alphabetically by full name within each team
+- Orphaned players (missing `owner_team_key`) tracked separately
+- Metadata includes counts for quick overview
+
+## Use Cases
+
+- Display keeper selections in draft preparation tools
+- Compare current vs. previous season keeper decisions
+- Build keeper value analysis and trends
+- Show which players are unavailable in upcoming drafts
+- Identify keeper patterns across the league
+- Help users make keeper selection decisions
+
+## Notes
+
+- Previous season data is best-effort; not all leagues expose prior season links
+- NBA ID matching is fuzzy and may not find all players (especially rookies)
+- The `fallback_to_previous` flag suggests when to display previous season data
+- Empty keeper lists may indicate pre-draft timing or leagues without keeper rules
+- Manager GUID matching works across seasons for consistent user identification
+
+## Related Endpoints
+
+- [League Settings](/api/league-settings) - May contain keeper-related league rules
+- [Season Averages](/api/season-avg) - Can be used to evaluate keeper player performance

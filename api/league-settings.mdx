@@ -1,0 +1,133 @@
+---
+title: 'League Settings'
+description: 'Retrieve configuration and settings for your fantasy league'
+---
+
+## Overview
+
+The league settings endpoint fetches comprehensive configuration data for your Yahoo Fantasy Basketball league, including scoring settings, roster positions, stat categories, and league rules.
+
+## Authentication
+
+Requires an active user session with a selected league.
+
+## Request
+
+This endpoint does not accept any query parameters. It automatically uses the league selected in the user's session.
+
+## Response
+
+<ResponseField name="fantasy_content" type="object">
+  The root object containing all league settings from Yahoo Fantasy API
+  
+  <Expandable title="properties">
+    <ResponseField name="league" type="object">
+      League metadata and configuration
+      
+      <Expandable title="properties">
+        <ResponseField name="league_key" type="string">
+          Unique identifier for the league
+        </ResponseField>
+        <ResponseField name="name" type="string">
+          League name
+        </ResponseField>
+        <ResponseField name="season" type="string">
+          The season year (e.g., "2024")
+        </ResponseField>
+        <ResponseField name="settings" type="object">
+          Detailed league configuration settings
+          
+          <Expandable title="properties">
+            <ResponseField name="scoring_type" type="string">
+              Type of scoring system (e.g., "head" for head-to-head)
+            </ResponseField>
+            <ResponseField name="roster_positions" type="array">
+              Array of roster position slots available in the league
+            </ResponseField>
+            <ResponseField name="stat_categories" type="object">
+              Statistical categories used for scoring
+            </ResponseField>
+            <ResponseField name="stat_modifiers" type="object">
+              Point values or settings for each statistical category
+            </ResponseField>
+            <ResponseField name="uses_playoff" type="string">
+              Whether the league has playoffs ("0" or "1")
+            </ResponseField>
+            <ResponseField name="playoff_start_week" type="string">
+              Week number when playoffs begin
+            </ResponseField>
+            <ResponseField name="num_playoff_teams" type="string">
+              Number of teams that make playoffs
+            </ResponseField>
+          </Expandable>
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+## Error Responses
+
+<ResponseField name="error" type="string">
+  Error message describing what went wrong
+</ResponseField>
+
+### Possible Errors
+
+- **400 Bad Request** - No league selected in session
+  ```json
+  {"error": "no league chosen"}
+  ```
+
+- **500 Internal Server Error** - Failed to fetch settings from Yahoo API
+  ```json
+  {"error": "Error message details"}
+  ```
+
+## Example Request
+
+<CodeGroup>
+```bash cURL
+curl -X GET "https://your-domain.com/api/league_settings" \
+  -H "Cookie: session=your-session-cookie"
+```
+
+```javascript JavaScript
+fetch('/api/league_settings')
+  .then(response => response.json())
+  .then(data => console.log(data));
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    'https://your-domain.com/api/league_settings',
+    cookies={'session': 'your-session-cookie'}
+)
+data = response.json()
+```
+</CodeGroup>
+
+## Implementation Details
+
+This endpoint is implemented in `main.py:492-500` and performs the following:
+
+1. Validates that a league is selected in the user's session
+2. Calls the Yahoo Fantasy API: `fantasy/v2/league/{league_key}/settings`
+3. Logs successful retrieval or error details
+4. Returns the complete Yahoo API response as JSON
+5. Returns a 500 error with exception details if the Yahoo API call fails
+
+## Use Cases
+
+- Display league rules and configuration to users
+- Determine scoring categories for analysis
+- Extract roster position requirements
+- Identify playoff structure and timing
+- Validate league type (head-to-head, rotisserie, etc.)
+
+## Related Endpoints
+
+- [Season Averages](/api/season-avg) - Uses scoring categories from settings
+- [Draft Keepers](/api/draft-keepers) - May reference league settings for keeper rules

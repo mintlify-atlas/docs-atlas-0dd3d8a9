@@ -1,0 +1,206 @@
+---
+title: 'Player Statistics'
+description: 'Retrieve player statistics for weekly or season-long periods'
+---
+
+## Overview
+
+These endpoints fetch detailed player statistics for your fantasy team from the Yahoo Fantasy API. Two variants are available: weekly stats for a specific week, and season-long cumulative stats.
+
+## Authentication
+
+Both endpoints require an active user session with a selected league and team.
+
+---
+
+## Weekly Player Stats
+
+<api>GET /api/player_stats_week/{week}</api>
+
+Retrieve player statistics for a specific week of the fantasy season.
+
+### Path Parameters
+
+<ParamField path="week" type="integer" required>
+  The week number for which to retrieve player statistics
+</ParamField>
+
+### Response
+
+<ResponseField name="fantasy_content" type="object">
+  The root object containing player statistics from Yahoo Fantasy API
+  
+  <Expandable title="properties">
+    <ResponseField name="team" type="object">
+      Team information with nested player data
+      
+      <Expandable title="properties">
+        <ResponseField name="players" type="object">
+          Collection of players with their weekly statistics
+          
+          <Expandable title="properties">
+            <ResponseField name="count" type="integer">
+              Number of players on the roster
+            </ResponseField>
+            <ResponseField name="[index]" type="object">
+              Individual player objects
+              
+              <Expandable title="properties">
+                <ResponseField name="player" type="array">
+                  Array containing player metadata and statistics for the week
+                </ResponseField>
+              </Expandable>
+            </ResponseField>
+          </Expandable>
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+### Example Request
+
+<CodeGroup>
+```bash cURL
+curl -X GET "https://your-domain.com/api/player_stats_week/5" \
+  -H "Cookie: session=your-session-cookie"
+```
+
+```javascript JavaScript
+fetch('/api/player_stats_week/5')
+  .then(response => response.json())
+  .then(data => console.log(data));
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    'https://your-domain.com/api/player_stats_week/5',
+    cookies={'session': 'your-session-cookie'}
+)
+data = response.json()
+```
+</CodeGroup>
+
+---
+
+## Season Player Stats
+
+<api>GET /api/player_stats_season</api>
+
+Retrieve cumulative season statistics for all players on your team.
+
+### Request
+
+This endpoint does not accept any parameters. It automatically uses the league and team from the user's session.
+
+### Response
+
+<ResponseField name="fantasy_content" type="object">
+  The root object containing player statistics from Yahoo Fantasy API
+  
+  <Expandable title="properties">
+    <ResponseField name="team" type="object">
+      Team information with nested player data
+      
+      <Expandable title="properties">
+        <ResponseField name="players" type="object">
+          Collection of players with their season statistics
+          
+          <Expandable title="properties">
+            <ResponseField name="count" type="integer">
+              Number of players on the roster
+            </ResponseField>
+            <ResponseField name="[index]" type="object">
+              Individual player objects
+              
+              <Expandable title="properties">
+                <ResponseField name="player" type="array">
+                  Array containing player metadata and season-long statistics
+                </ResponseField>
+              </Expandable>
+            </ResponseField>
+          </Expandable>
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+### Example Request
+
+<CodeGroup>
+```bash cURL
+curl -X GET "https://your-domain.com/api/player_stats_season" \
+  -H "Cookie: session=your-session-cookie"
+```
+
+```javascript JavaScript
+fetch('/api/player_stats_season')
+  .then(response => response.json())
+  .then(data => console.log(data));
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    'https://your-domain.com/api/player_stats_season',
+    cookies={'session': 'your-session-cookie'}
+)
+data = response.json()
+```
+</CodeGroup>
+
+---
+
+## Error Responses
+
+Both endpoints share common error responses:
+
+<ResponseField name="error" type="string">
+  Error message describing what went wrong
+</ResponseField>
+
+### Possible Errors
+
+- **400 Bad Request** - No league selected in session
+  ```json
+  {"error": "no league chosen"}
+  ```
+
+- **404 Not Found** - Could not determine user's team
+  ```json
+  {"error": "could not find team key for your team"}
+  ```
+
+- **500 Internal Server Error** - Failed to fetch data from Yahoo API
+  ```json
+  {"error": "Error details"}
+  ```
+
+## Implementation Details
+
+These endpoints are implemented in `main.py:752-774` and perform the following:
+
+1. Validate that a league is selected in the user's session
+2. Call `get_user_team_key()` to determine the user's team key from league data
+3. Call the Yahoo Fantasy API with the appropriate parameters:
+   - **Weekly**: `fantasy/v2/team/{team_key}/players/stats;type=week;week={week}`
+   - **Season**: `fantasy/v2/team/{team_key}/players/stats;type=season`
+4. Return the complete Yahoo API response as JSON
+5. Log errors and return appropriate HTTP status codes on failure
+
+## Use Cases
+
+- Display current roster with player performance
+- Compare player statistics across weeks
+- Analyze player trends and consistency
+- Make lineup decisions based on recent performance
+- Build player comparison and ranking tools
+
+## Related Endpoints
+
+- [Season Averages](/api/season-avg) - Team-level season statistics
+- [Scoreboard](/api/scoreboard) - Weekly matchup results

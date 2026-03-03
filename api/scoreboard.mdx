@@ -1,0 +1,103 @@
+---
+title: 'Scoreboard'
+description: 'Retrieve weekly scoreboard data for your fantasy league'
+---
+
+## Overview
+
+The scoreboard endpoint fetches matchup data for a specific week in your Yahoo Fantasy Basketball league. This includes head-to-head matchup information, scores, and team performance for the requested week.
+
+## Authentication
+
+Requires an active user session with a selected league.
+
+## Request
+
+<ParamField query="week" type="integer" required>
+  The week number for which to retrieve scoreboard data. Must be a valid week number for the current fantasy season.
+</ParamField>
+
+## Response
+
+<ResponseField name="fantasy_content" type="object">
+  The root object containing all scoreboard data from Yahoo Fantasy API
+  
+  <Expandable title="properties">
+    <ResponseField name="league" type="object">
+      League information and scoreboard details for the requested week
+      
+      <Expandable title="properties">
+        <ResponseField name="scoreboard" type="object">
+          Contains matchup information for all teams in the specified week
+          
+          <Expandable title="properties">
+            <ResponseField name="matchups" type="object">
+              Collection of head-to-head matchups for the week
+            </ResponseField>
+            <ResponseField name="week" type="string">
+              The week number for this scoreboard
+            </ResponseField>
+          </Expandable>
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+## Error Responses
+
+<ResponseField name="error" type="string">
+  Error message describing what went wrong
+</ResponseField>
+
+### Possible Errors
+
+- **400 Bad Request** - Missing or invalid week parameter
+  ```json
+  {"error": "week param required"}
+  ```
+
+- **400 Bad Request** - No league selected in session
+  ```json
+  {"error": "no league chosen"}
+  ```
+
+## Example Request
+
+<CodeGroup>
+```bash cURL
+curl -X GET "https://your-domain.com/api/scoreboard?week=5" \
+  -H "Cookie: session=your-session-cookie"
+```
+
+```javascript JavaScript
+fetch('/api/scoreboard?week=5')
+  .then(response => response.json())
+  .then(data => console.log(data));
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    'https://your-domain.com/api/scoreboard',
+    params={'week': 5},
+    cookies={'session': 'your-session-cookie'}
+)
+data = response.json()
+```
+</CodeGroup>
+
+## Implementation Details
+
+This endpoint is implemented in `main.py:475-479` and performs the following:
+
+1. Validates that a league is selected in the user's session
+2. Validates that the `week` parameter is provided and is an integer
+3. Calls the Yahoo Fantasy API: `fantasy/v2/league/{league_key}/scoreboard;week={week}`
+4. Returns the complete Yahoo API response as JSON
+
+## Related Endpoints
+
+- [Season Averages](/api/season-avg) - Get season-long team statistics
+- [Bulk Matchups](/api/bulk-matchups) - Retrieve matchups for multiple weeks at once

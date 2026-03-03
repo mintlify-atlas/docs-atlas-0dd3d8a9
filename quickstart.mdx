@@ -1,80 +1,169 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: Quick Start
+description: Get started with Fantasy Basketball Analytics in minutes
 ---
 
-## Get started in three steps
+## Prerequisites
 
-Get your documentation site running locally and make your first customization.
+Before you begin, make sure you have:
 
-### Step 1: Set up your local environment
+- A Yahoo account
+- An active Yahoo Fantasy Basketball league (H2H Categories scoring)
+- Access to the Fantasy Basketball Analytics platform
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
+## Get Started in 3 Steps
+
+<Steps>
+  <Step title="Login with Yahoo">
+    Navigate to the platform and click the login button. You'll be redirected to Yahoo's secure OAuth login page.
     
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
+    <Note>
+      The platform uses Yahoo's official OAuth 2.0 authentication, so your credentials are never stored by the application.
+    </Note>
     
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+    After authorizing the application, you'll be redirected back to the league selection page.
+  </Step>
 
-### Step 2: Deploy your changes
-
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
+  <Step title="Select Your League">
+    Choose your fantasy basketball league from the list of available leagues.
     
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    The platform will display:
+    - League season (most recent first)
+    - Your team name
+    - League type (filtered to H2H Categories only)
+    
+    <Tip>
+      If you have multiple leagues, you can switch between them at any time by logging out and selecting a different league.
+    </Tip>
+  </Step>
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+  <Step title="Navigate the Dashboard">
+    Once you've selected your league, you'll be taken to the analytics dashboard. The dashboard features multiple tabs:
+    
+    - **Category Strengths**: View weekly team comparisons and category rankings
+    - **Compare Teams**: Analyze season-long performance across all teams
+    - **Trends**: Track your team's statistical progression over time
+    - **Player Contributions**: See individual player impacts on your team stats
+    - **Trade Analyzer**: Evaluate potential trades with comprehensive analysis
+    - **Draft**: View keeper information and draft planning tools
+  </Step>
+</Steps>
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+## First Actions
 
-### Step 3: Go live
+Once you're logged in and viewing the dashboard, here are some recommended first steps:
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+### View Your Category Strengths
 
-## Next steps
+<Steps>
+  <Step title="Select the Category Strengths tab">
+    This tab shows your weekly matchup performance.
+  </Step>
+  
+  <Step title="Choose a week">
+    Use the week selector to view any week of the season (defaults to current week).
+  </Step>
+  
+  <Step title="Analyze your rankings">
+    Review how your team ranks in each statistical category compared to every other team in the league. Categories include:
+    - Points (PTS)
+    - Rebounds (REB)
+    - Assists (AST)
+    - Steals (STL)
+    - Blocks (BLK)
+    - 3-Pointers Made (3PTM)
+    - Field Goal % (FG%)
+    - Free Throw % (FT%)
+    - Turnovers (TO)
+    - Double-Doubles (DD)
+  </Step>
+</Steps>
 
-Now that you have your docs running, explore these key features:
+### Compare Teams
+
+Navigate to the **Compare Teams** tab to view season-long statistics:
+
+1. Toggle between "Season Totals" and "Weekly Averages"
+2. Switch between table view and card view based on your device
+3. See your team highlighted and ranked against all opponents
+4. Review the analysis summary to understand your competitive position
+
+### Evaluate a Trade
+
+<Steps>
+  <Step title="Open the Trade Analyzer tab">
+    Click on the Trade Analyzer tab in the navigation.
+  </Step>
+  
+  <Step title="Add players you're trading away">
+    Use the search box under "Trading Away" to find and add players from your roster.
+  </Step>
+  
+  <Step title="Add players you're acquiring">
+    Use the search box under "Acquiring" to find and add NBA players you want to trade for.
+    
+    <Info>
+      The player search includes all active NBA players with current season statistics.
+    </Info>
+  </Step>
+  
+  <Step title="Evaluate the trade">
+    Click "Evaluate Trade" to see:
+    - Statistical impact on each category
+    - How your league rankings would change
+    - Strategic insights and recommendations
+    - Visual summary of the trade's impact
+  </Step>
+</Steps>
+
+## Understanding the Dashboard
+
+The dashboard provides several key features:
+
+### Navigation Tabs
+
+Each tab loads its data on-demand to keep the interface fast and responsive. Click any tab to access its features:
+
+- **Category Strengths**: Weekly matchup analysis
+- **Compare Teams**: Season-long team comparisons
+- **Trends**: Historical performance charts
+- **Player Contributions**: Individual player analysis
+- **Trade Analyzer**: Trade impact evaluation
+- **Draft**: Keeper tracking and draft tools
+
+### Responsive Design
+
+The platform adapts to your device:
+- Desktop: Full table views with all statistics visible
+- Tablet/Mobile: Card views for easier scrolling and reading
+
+### Real-Time Data
+
+All data is fetched from Yahoo Fantasy Sports API in real-time, ensuring you always see the most up-to-date statistics and standings.
+
+## Next Steps
 
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card
+    title="Explore Features"
+    icon="compass"
+  >
+    Try each dashboard tab to discover all the analytics available
+  </Card>
+  <Card
+    title="Self-Host Setup"
+    icon="server"
+    href="/setup"
+  >
+    Learn how to set up your own instance of the platform
+  </Card>
 </CardGroup>
 
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>
+## Getting Help
+
+If you encounter any issues or have questions:
+
+- Check the browser console for error messages
+- Verify you're using a H2H Categories league (not Roto or Points)
+- Make sure your league has active data for the current season
+- Review the [Setup Guide](/setup) for self-hosting troubleshooting

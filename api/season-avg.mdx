@@ -1,0 +1,119 @@
+---
+title: 'Season Averages'
+description: 'Retrieve season-long statistics for all teams in your league'
+---
+
+## Overview
+
+The season averages endpoint fetches cumulative season statistics for all teams in your Yahoo Fantasy Basketball league. This includes category totals and averages across all weeks of the season.
+
+## Authentication
+
+Requires an active user session with a selected league.
+
+## Request
+
+This endpoint does not accept any query parameters. It automatically uses the league selected in the user's session.
+
+## Response
+
+<ResponseField name="fantasy_content" type="object">
+  The root object containing all season statistics data from Yahoo Fantasy API
+  
+  <Expandable title="properties">
+    <ResponseField name="league" type="object">
+      League information and team statistics
+      
+      <Expandable title="properties">
+        <ResponseField name="teams" type="object">
+          Collection of all teams in the league with their season statistics
+          
+          <Expandable title="properties">
+            <ResponseField name="count" type="integer">
+              Total number of teams in the league
+            </ResponseField>
+            <ResponseField name="[index]" type="object">
+              Individual team objects containing team metadata and stats
+              
+              <Expandable title="properties">
+                <ResponseField name="team" type="array">
+                  Array containing team information and statistics for the season
+                  
+                  <Expandable title="items">
+                    <ResponseField name="team_key" type="string">
+                      Unique identifier for the team
+                    </ResponseField>
+                    <ResponseField name="name" type="string">
+                      Team name
+                    </ResponseField>
+                    <ResponseField name="stats" type="object">
+                      Season-long statistical totals and averages
+                    </ResponseField>
+                  </Expandable>
+                </ResponseField>
+              </Expandable>
+            </ResponseField>
+          </Expandable>
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+## Error Responses
+
+<ResponseField name="error" type="string">
+  Error message describing what went wrong
+</ResponseField>
+
+### Possible Errors
+
+- **400 Bad Request** - No league selected in session
+  ```json
+  {"error": "no league chosen"}
+  ```
+
+## Example Request
+
+<CodeGroup>
+```bash cURL
+curl -X GET "https://your-domain.com/api/season_avg" \
+  -H "Cookie: session=your-session-cookie"
+```
+
+```javascript JavaScript
+fetch('/api/season_avg')
+  .then(response => response.json())
+  .then(data => console.log(data));
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    'https://your-domain.com/api/season_avg',
+    cookies={'session': 'your-session-cookie'}
+)
+data = response.json()
+```
+</CodeGroup>
+
+## Implementation Details
+
+This endpoint is implemented in `main.py:482-484` and performs the following:
+
+1. Validates that a league is selected in the user's session
+2. Calls the Yahoo Fantasy API: `fantasy/v2/league/{league_key}/teams;out=stats;type=season`
+3. Returns the complete Yahoo API response containing season statistics for all teams
+
+## Use Cases
+
+- Display league standings based on category performance
+- Compare team performance across statistical categories
+- Calculate league-wide averages and trends
+- Build team comparison tools and visualizations
+
+## Related Endpoints
+
+- [Scoreboard](/api/scoreboard) - Get weekly matchup data
+- [League Settings](/api/league-settings) - View league configuration including scoring categories

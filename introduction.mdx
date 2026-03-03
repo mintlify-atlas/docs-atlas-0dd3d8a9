@@ -1,0 +1,115 @@
+---
+title: Introduction
+description: A comprehensive web application for analyzing H2H Categories Yahoo Fantasy Basketball league performance
+---
+
+<img
+  className="block dark:hidden"
+  src="/images/hero-light.svg"
+  alt="Fantasy Basketball Analytics Hero Light"
+/>
+<img
+  className="hidden dark:block"
+  src="/images/hero-dark.svg"
+  alt="Fantasy Basketball Analytics Hero Dark"
+/>
+
+## Welcome to Fantasy Basketball Analytics
+
+Fantasy Basketball Analytics is a comprehensive web application built for analyzing H2H Categories Yahoo Fantasy Basketball league performance. The platform provides detailed insights into team strengths, statistical trends, and trade opportunities to help you dominate your fantasy league.
+
+<CardGroup cols={2}>
+  <Card
+    title="Category Strengths Analysis"
+    icon="chart-column"
+    href="#category-strengths"
+  >
+    Compare your team's performance against every other team in your league for any given week
+  </Card>
+  <Card
+    title="Team Comparisons"
+    icon="people-group"
+    href="#team-comparisons"
+  >
+    View season totals or weekly averages for all teams with responsive table and card views
+  </Card>
+  <Card
+    title="Statistical Trends"
+    icon="chart-line"
+    href="#statistical-trends"
+  >
+    Visualize how your team's performance has evolved throughout the season
+  </Card>
+  <Card
+    title="Advanced Trade Analyzer"
+    icon="arrows-rotate"
+    href="#trade-analyzer"
+  >
+    Evaluate potential trades with comprehensive impact assessment and strategic insights
+  </Card>
+</CardGroup>
+
+## What Fantasy Basketball Analytics Does
+
+This platform augments Yahoo's head-to-head category leagues with richer analytics, visualizations, and trade tooling that go beyond what Yahoo Fantasy provides out of the box.
+
+### Category Strengths
+
+Compare your team's performance against every other team in your league for any given week. The system:
+
+- Identifies statistical categories where your team excels or underperforms
+- Shows detailed rankings across all fantasy categories: points, rebounds, assists, steals, blocks, 3-pointers, field goal %, free throw %, turnovers, and double-doubles
+- Provides smart analysis highlighting your team's strongest and weakest statistical areas
+
+### Team Comparisons
+
+Analyze your league competition with comprehensive team statistics:
+
+- Compare season totals or weekly averages for all teams in your league
+- Switch between different viewing perspectives (your team vs. all others)
+- Responsive design with both table and card views optimized for any device
+- Real-time ranking calculations for competitive insights
+
+### Statistical Trends
+
+Track your team's performance over time with interactive visualizations:
+
+- Week-by-week statistical progression charts powered by Chart.js
+- Customizable views for any statistical category tracked in your league
+- Historical performance analysis to identify improvement opportunities
+
+### Player Contributions
+
+Drill down into individual player performance:
+
+- Analyze individual player contributions to your team's overall statistics
+- Compare weekly vs. season-long player performance
+- Detailed breakdown of how each player impacts your team's success
+- Visual charts for easy performance comparison
+
+### Trade Analyzer
+
+Make informed trade decisions with advanced analytics:
+
+- **Smart Trade Evaluation**: Analyze potential trades with comprehensive impact assessment
+- **NBA Player Integration**: Search and add real NBA players using live statistical data from the NBA API
+- **Ranking Context**: Understand how trades affect your team's league standings
+- **Strategic Insights**: Get recommendations based on your team's current strengths and weaknesses
+- **Detailed Impact Analysis**: See exactly how each statistical category would be affected
+- **Visual Trade Summary**: Enhanced interface showing trade implications at a glance
+
+## Technology Stack
+
+The platform is built with:
+
+- **Backend**: Python Flask with session-based authentication
+- **Frontend**: Vanilla JavaScript with Chart.js for data visualization
+- **APIs**: 
+  - Yahoo Fantasy Sports API for league data
+  - NBA API for real player statistics
+- **Styling**: Custom CSS with responsive design
+- **Deployment**: Configured for Heroku with Gunicorn
+
+## Getting Started
+
+Ready to enhance your fantasy basketball experience? Check out the [Quickstart Guide](/quickstart) to begin using the platform, or review the [Setup Guide](/setup) if you're interested in self-hosting.

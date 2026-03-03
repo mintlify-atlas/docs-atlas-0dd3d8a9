@@ -1,0 +1,350 @@
+---
+title: Environment Variables
+description: Complete reference for configuring Fantasy Basketball Analytics
+icon: key
+---
+
+Fantasy Basketball Analytics uses environment variables to manage configuration across different deployment environments.
+
+## Configuration Overview
+
+Environment variables are loaded differently depending on your environment:
+
+- **Local Development**: Variables are loaded from a `.env` file using `python-dotenv`
+- **Production (Heroku)**: Variables are set using `heroku config:set` and managed through Heroku's config system
+
+<Note>
+When `FLASK_ENV=development`, the application automatically loads variables from `.env`. In production, set variables directly in your hosting environment.
+</Note>
+
+## Required Variables
+
+These environment variables **must** be set for the application to function:
+
+### YAHOO_CLIENT_ID
+
+<ParamField path="YAHOO_CLIENT_ID" type="string" required>
+  Your Yahoo Developer application's Client ID
+</ParamField>
+
+**Where to get it:**
+1. Visit [Yahoo Developer Network](https://developer.yahoo.com/)
+2. Create or select your application
+3. Find the Client ID in your app settings
+
+**Example:**
+```bash
+YAHOO_CLIENT_ID=dj0yJmk9aBcDeFgHiJkLmNoPqRsTuVwXyZ
+```
+
+<Warning>
+Never commit your Client ID to version control in public repositories. Use environment variables or `.env` files (excluded via `.gitignore`).
+</Warning>
+
+### YAHOO_CLIENT_SECRET
+
+<ParamField path="YAHOO_CLIENT_SECRET" type="string" required>
+  Your Yahoo Developer application's Client Secret
+</ParamField>
+
+**Where to get it:**
+1. Same location as Client ID in Yahoo Developer settings
+2. May need to click "Show Secret" to reveal the value
+
+**Example:**
+```bash
+YAHOO_CLIENT_SECRET=abcdef1234567890abcdef1234567890abcdef12
+```
+
+<Warning>
+Treat this like a password. Never share it or commit it to version control.
+</Warning>
+
+**Used in the code:**
+```python
+# From main.py:128-129
+client_id=os.environ["YAHOO_CLIENT_ID"],
+client_secret=os.environ["YAHOO_CLIENT_SECRET"],
+```
+
+### FLASK_SECRET_KEY
+
+<ParamField path="FLASK_SECRET_KEY" type="string" required>
+  Secret key used for Flask session encryption and security
+</ParamField>
+
+**How to generate:**
+```bash
+python -c "import secrets; print(secrets.token_hex(32))"
+```
+
+This produces a cryptographically secure random string like:
+```
+f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4
+```
+
+**Example:**
+```bash
+FLASK_SECRET_KEY=f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4
+```
+
+<Warning>
+Use a **different** secret key for development and production. Never use the default `dev-key` in production.
+</Warning>
+
+**Used in the code:**
+```python
+# From main.py:117
+app.secret_key = os.getenv("FLASK_SECRET_KEY", "dev-key")
+```
+
+## Optional Variables
+
+### FLASK_ENV
+
+<ParamField path="FLASK_ENV" type="string" default="production">
+  Determines the application environment mode
+</ParamField>
+
+**Accepted values:**
+- `development` - Enables debug mode, auto-reload, and loads `.env` file
+- `production` - Disables debug features, optimized for performance
+
+**Example:**
+```bash
+# Local development
+FLASK_ENV=development
+
+# Production
+FLASK_ENV=production
+```
+
+**Effects of `FLASK_ENV=development`:**
+
+1. **Auto-loads `.env` file:**
+```python
+# From main.py:18-24
+if os.getenv("FLASK_ENV", "development") == "development":
+    try:
+        from dotenv import load_dotenv, dotenv_values
+        load_dotenv()
+        _ = dotenv_values()
+    except Exception as e:
+        logging.warning("[dotenv] %s – check .env formatting (KEY=VALUE).", e)
+```
+
+2. **Enables debug mode:**
+```python
+# From main.py:971
+if __name__ == "__main__":
+    app.run(debug=True, port=5000, host='0.0.0.0')
+```
+
+<Tip>
+Always set `FLASK_ENV=production` on Heroku or other production environments to disable debug mode and prevent information leakage.
+</Tip>
+
+## Environment File Example
+
+Create a `.env` file in your project root for local development:
+
+```bash
+# .env - Local Development Configuration
+
+# Yahoo OAuth Credentials
+YAHOO_CLIENT_ID=your_client_id_here
+YAHOO_CLIENT_SECRET=your_client_secret_here
+
+# Flask Configuration
+FLASK_SECRET_KEY=your_random_secret_key_here
+FLASK_ENV=development
+```
+
+<Warning>
+Add `.env` to your `.gitignore` file to prevent accidentally committing secrets:
+```bash
+echo ".env" >> .gitignore
+```
+</Warning>
+
+## Setting Variables by Environment
+
+### Local Development
+
+1. **Copy the example file:**
+```bash
+cp .env.example .env
+```
+
+2. **Edit `.env` with your values:**
+```bash
+nano .env  # or use your preferred editor
+```
+
+3. **Verify variables are loaded:**
+```python
+import os
+print(os.getenv('YAHOO_CLIENT_ID'))
+```
+
+### Heroku Production
+
+1. **Set individual variables:**
+```bash
+heroku config:set YAHOO_CLIENT_ID=your_value
+heroku config:set YAHOO_CLIENT_SECRET=your_value
+heroku config:set FLASK_SECRET_KEY=your_value
+heroku config:set FLASK_ENV=production
+```
+
+2. **Set multiple variables at once:**
+```bash
+heroku config:set \
+  YAHOO_CLIENT_ID=your_value \
+  YAHOO_CLIENT_SECRET=your_value \
+  FLASK_SECRET_KEY=your_value \
+  FLASK_ENV=production
+```
+
+3. **View all config variables:**
+```bash
+heroku config
+```
+
+4. **Remove a variable:**
+```bash
+heroku config:unset VARIABLE_NAME
+```
+
+## Complete Environment Variables Table
+
+| Variable | Type | Required | Default | Description |
+|----------|------|----------|---------|-------------|
+| `YAHOO_CLIENT_ID` | string | Yes | None | Yahoo Developer application Client ID |
+| `YAHOO_CLIENT_SECRET` | string | Yes | None | Yahoo Developer application Client Secret |
+| `FLASK_SECRET_KEY` | string | Yes | `"dev-key"` | Secret key for session encryption (never use default in production) |
+| `FLASK_ENV` | string | No | `"production"` | Application environment (`development` or `production`) |
+
+## Security Best Practices
+
+<AccordionGroup>
+  <Accordion title="Use strong, random secrets">
+    Generate cryptographically secure random strings for `FLASK_SECRET_KEY`:
+    
+    ```bash
+    # Python method
+    python -c "import secrets; print(secrets.token_hex(32))"
+    
+    # OpenSSL method
+    openssl rand -hex 32
+    
+    # UUID method (shorter but adequate)
+    python -c "import uuid; print(str(uuid.uuid4()))"
+    ```
+  </Accordion>
+  
+  <Accordion title="Never commit secrets to version control">
+    Always use `.gitignore` to exclude sensitive files:
+    
+    ```bash
+    # .gitignore
+    .env
+    .env.local
+    *.env
+    config/secrets.py
+    ```
+    
+    Verify nothing sensitive is tracked:
+    ```bash
+    git status
+    git grep -i "YAHOO_CLIENT_SECRET"
+    ```
+  </Accordion>
+  
+  <Accordion title="Use different secrets per environment">
+    Never reuse the same `FLASK_SECRET_KEY` across environments:
+    
+    - **Development**: One secret key
+    - **Staging**: Different secret key
+    - **Production**: Different secret key
+    
+    This limits the impact if one environment is compromised.
+  </Accordion>
+  
+  <Accordion title="Rotate credentials regularly">
+    Periodically update your credentials:
+    
+    1. Generate new Yahoo OAuth credentials
+    2. Update environment variables
+    3. Test the application
+    4. Delete old credentials from Yahoo Developer
+    
+    Consider rotating every 90 days for production apps.
+  </Accordion>
+  
+  <Accordion title="Validate environment on startup">
+    Add validation to catch missing variables early:
+    
+    ```python
+    import os
+    
+    required_vars = [
+        'YAHOO_CLIENT_ID',
+        'YAHOO_CLIENT_SECRET',
+        'FLASK_SECRET_KEY'
+    ]
+    
+    for var in required_vars:
+        if not os.getenv(var):
+            raise ValueError(f"Missing required environment variable: {var}")
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Troubleshooting
+
+### Variables not loading in development
+
+1. **Check `FLASK_ENV` is set to `development`:**
+```bash
+echo $FLASK_ENV
+```
+
+2. **Verify `.env` file exists in project root:**
+```bash
+ls -la .env
+```
+
+3. **Check `.env` file format:**
+```bash
+# Correct format (no quotes unless needed)
+YAHOO_CLIENT_ID=abc123
+
+# Incorrect format
+YAHOO_CLIENT_ID="abc123"  # Remove quotes unless value contains spaces
+```
+
+### KeyError when accessing variables
+
+If you see `KeyError: 'YAHOO_CLIENT_ID'`:
+
+```python
+# This will crash if not set
+client_id = os.environ["YAHOO_CLIENT_ID"]
+
+# This provides a fallback (use for optional variables only)
+client_id = os.getenv("YAHOO_CLIENT_ID", "default_value")
+```
+
+For required variables, the crash is intentional to prevent running with missing configuration.
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Local Development" icon="laptop-code" href="/deployment/local-development">
+    Set up your development environment
+  </Card>
+  <Card title="Heroku Deployment" icon="cloud" href="/deployment/heroku">
+    Deploy to production
+  </Card>
+</CardGroup>
